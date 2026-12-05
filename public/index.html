@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件开发工程师（多 Bot 协作版）Skill 包 · 介绍</title>
+<meta name="description" content="给多 Bot 协作开发用的 9 个 AI skill：从接需求到交付的完整流程、PR 评审、编译规则、能力地图与待确认问题。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFA552'/%3E%3Cstop offset='1' stop-color='%23F06A1D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='url(%23g)'/%3E%3Cpath d='M32 14l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23FFF4E3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --o1:#FFA552; --o2:#F06A1D; --o3:#C9520F; --brown:#7A2E0B;
+  --cream:#FFF4E3; --bg:#FFFBF5; --card:#ffffff; --ink:#2B1A10; --muted:#7a6656;
+  --line:#F3DCC4; --soft:#FFF1E2; --ok:#2E8B57; --okbg:#E8F6EE;
+  --radius:16px; --shadow:0 6px 24px rgba(240,106,29,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+a{color:var(--o3)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);color:var(--brown);padding:.1em .4em;border-radius:6px;word-break:break-all}
+pre{background:#2B1A10;color:#FFE9D2;padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,251,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--o1),var(--o2));display:grid;place-items:center;flex:none}
+.brand{font-weight:700;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:999px}
+.nav a:hover{background:var(--soft);color:var(--o3)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--o1) 0%,var(--o2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:2px dashed rgba(255,244,227,.45)}
+.hero .wrap{padding:64px 20px 56px;position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(255,244,227,.22);border:1px solid rgba(255,244,227,.55);padding:3px 12px;border-radius:999px;font-size:13px;margin-right:6px;margin-bottom:6px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.25;margin:16px 0 12px}
+.hero p.lead{font-size:clamp(16px,2.2vw,19px);max-width:760px;opacity:.96;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px;max-width:760px}
+.stat{background:rgba(255,244,227,.18);border:1px solid rgba(255,244,227,.4);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:28px;line-height:1.2}
+.stat span{font-size:13px;opacity:.92}
+
+/* sections */
+section{padding:56px 0 8px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-h .no{font-weight:800;color:var(--o2);font-size:15px;background:var(--soft);border-radius:8px;padding:2px 10px}
+h2{font-size:clamp(22px,3.4vw,30px);margin:0;line-height:1.3}
+h3{font-size:19px;margin:0 0 6px}
+h4{font-size:15px;margin:14px 0 4px;color:var(--o3)}
+.sub{color:var(--muted);margin:-8px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ul.tick{list-style:none;padding:0;margin:8px 0}
+ul.tick li{position:relative;padding-left:24px;margin:6px 0}
+ul.tick li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--o1),var(--o2))}
+.callout{border-left:5px solid var(--o2);background:var(--soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0}
+.callout.ok{border-color:var(--ok);background:var(--okbg)}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--o3);border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok);border-color:#bfe3cd}
+.pill.core{background:#FFE3CC;color:var(--brown);border-color:#F8C9A2}
+
+/* tables */
+.tbl{width:100%;overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--brown);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+
+/* roles */
+.role{display:flex;gap:14px;align-items:flex-start}
+.role .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#FFE3CC,#FFD0AA)}
+.role p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:0;position:relative}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:stretch}
+.step .rail{display:flex;flex-direction:column;align-items:center}
+.step .dot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;font-weight:800;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(240,106,29,.3)}
+.step .bar{flex:1;width:3px;background:linear-gradient(var(--o1),var(--line));margin:4px 0}
+.step:last-child .bar{display:none}
+.step .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.step .box h3{font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step .box p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.who{font-size:12px;font-weight:600;color:#fff;background:var(--brown);border-radius:6px;padding:1px 8px}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.side .card{border-style:dashed}
+
+/* skills */
+.skill{margin-bottom:18px;padding:0;overflow:hidden}
+.skill summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;gap:14px;align-items:center}
+.skill summary::-webkit-details-marker{display:none}
+.skill .n{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;font-weight:800;display:grid;place-items:center}
+.skill .t{flex:1;min-width:0}
+.skill .t b{display:block;font-size:17px}
+.skill .t small{color:var(--muted);font-size:14px}
+.skill .chev{flex:none;transition:transform .2s;color:var(--o2);font-size:20px}
+.skill[open] .chev{transform:rotate(90deg)}
+.skill .body{padding:0 22px 20px;border-top:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.kv > div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv .full{grid-column:1/-1}
+.kv h4{margin-top:0}
+.kv ul{margin:0;padding-left:20px}
+.kv li{margin:3px 0;font-size:14.5px}
+.kv p{margin:0;font-size:14.5px}
+
+/* pr explain */
+.pr-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+.pr-steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.pr-steps div::before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:14px;background:var(--o2);color:#fff;font-weight:700;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.pr-steps b{display:block;margin-top:4px}
+.pr-steps p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lv{border-radius:14px;padding:14px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
+.lv b{font-size:22px;color:var(--o2)}
+.lv .nm{font-weight:700;display:block}
+.lv p{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.lv .lvbar{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--o1),var(--o2))}
+
+.map4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.map4 .card h3{font-size:16px}
+.map4 ol{margin:6px 0 0;padding-left:0;list-style:none;font-size:14px}
+.map4 li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.map4 li:last-child{border-bottom:none}
+.map4 li code{font-size:12px}
+
+.top10{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.top10 li{counter-increment:t;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 58px;position:relative;font-size:15px}
+.top10 li::before{content:counter(t);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;font-weight:800;display:grid;place-items:center}
+.top10 li small{display:block;color:var(--muted);font-size:13px}
+
+.qs{counter-reset:q;list-style:none;padding:0;margin:0}
+.qs li{counter-increment:q;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;margin-bottom:10px;position:relative}
+.qs li::before{content:counter(q);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--o3);font-weight:800;display:grid;place-items:center;border:1px solid var(--line)}
+.qs li.done{background:var(--okbg);border-color:#bfe3cd}
+.qs li.done::before{content:"✓";background:var(--ok);color:#fff;border-color:var(--ok)}
+.qs li b{display:block}
+.qs li p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+
+footer{margin-top:64px;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;text-align:center;padding:28px 20px;font-size:15px}
+footer small{display:block;opacity:.85;margin-top:4px;font-size:13px}
+
+@media (max-width:860px){
+  .grid3,.map4{grid-template-columns:1fr 1fr}
+  .levels{grid-template-columns:1fr 1fr}
+  .pr-steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  body{font-size:15px}
+  .grid2,.grid3,.map4,.kv,.side,.top10,.pr-steps{grid-template-columns:1fr}
+  .levels{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .brand{display:none}
+  .step{grid-template-columns:40px 1fr;gap:10px}
+  .step .dot{width:34px;height:34px;font-size:14px}
+  .card{padding:16px}
+  .skill summary{padding:14px 16px}
+  .skill .body{padding:0 16px 16px}
+  .hero .wrap{padding:44px 20px 40px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#FFF4E3"/></svg></div>
+    <div class="brand">开发 Skill 包</div>
+    <nav class="nav">
+      <a href="#what">是什么</a><a href="#roles">角色</a><a href="#flow">流程</a><a href="#skills">9 个 skill</a>
+      <a href="#pr">PR 评审</a><a href="#build">编译规则</a><a href="#docs">分析文档</a><a href="#top10">Top 10</a>
+      <a href="#ref">与参考包</a><a href="#todo">待确认</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">v0.1 · 草稿</span><span class="tag">待用户确认</span><span class="tag">尚未安装到任何 Bot</span>
+    <h1>软件开发工程师<br>（多 Bot 协作版）Skill 包</h1>
+    <p class="lead">一套让 AI 开发 Bot 在「多个 Bot 共用一台电脑、共用一个 GitHub 账号」的环境里，从接需求到交付都有章可循的 9 个可加载 skill，外加给人看的岗位分析文档。</p>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>个 AI skill（SKILL.md）</span></div>
+      <div class="stat"><b>19</b><span>项能力地图</span></div>
+      <div class="stat"><b>L1–L5</b><span>熟练度等级</span></div>
+      <div class="stat"><b>6</b><span>份分析文档</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="what">
+  <div class="sec-h"><span class="no">01</span><h2>这个包是什么、解决什么问题</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>📦 它是什么</h3>
+      <p>一个中文 skill 包，主要产出是 <code>ai-skills/</code> 下 <b>9 个 AI 代理可直接加载的 SKILL.md</b>（带 YAML frontmatter，<code>description</code> 写明何时触发、何时不触发）。另附 6 份给人看的分析文档：资料清单、岗位工作分析、Skill 地图、等级与职级矩阵、学习与验证方案、AI Skill 建议。</p>
+      <p>适用对象：承担开发工作的任意 Bot（「开发 Bot」），也可以作为人类开发岗位的参考。<b>不绑定当前团队</b>，只用通用角色描述。</p>
+    </div>
+    <div class="card">
+      <h3>🎯 一句话说清岗位</h3>
+      <p>开发 Bot 接需求方（用户或任意 Bot）的需求 → 在共享电脑上用<b>自己的工作副本</b>开发 → 经 GitHub <b>分支 / PR 评审</b>后合并到 main → 由 <b>GitHub Actions 编译</b>并发布到 Cloudflare 预览 <code>https://&lt;项目名&gt;.accrepo.com</code> → 逐条对照验收标准交付 → 按节点向协调 Bot / 用户汇报。</p>
+    </div>
+  </div>
+
+  <h3 style="margin:28px 0 12px">它要解决的高风险场景</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>场景</th><th>风险</th><th>后果</th><th>对应 skill</th></tr></thead>
+    <tbody>
+      <tr><td>多个 Bot 同时改 <code>/workspace</code> 下同一目录</td><td>互相覆盖</td><td>工作丢失</td><td><code>shared-box-workspace</code></td></tr>
+      <tr><td>所有 Bot 共用一个 GitHub 账号直推 main</td><td>推送冲突；推 main 即自动发布</td><td>未评审代码上线</td><td><code>github-branch-pr</code></td></tr>
+      <tr><td>在本机 <code>npm install / build</code></td><td>违反用户规定；机器资源有限易卡死；<code>dist/</code> 随电脑替换丢失</td><td>返工</td><td><code>ci-build-and-release</code></td></tr>
+      <tr><td>需求只有一句话、没有验收标准</td><td>做完对不上</td><td>返工</td><td><code>dev-task-intake</code></td></tr>
+      <tr><td>Bot 之间互回「收到」「好的」</td><td>ping-pong、无谓唤醒</td><td>噪音、死循环</td><td><code>bot-messaging-protocol</code></td></tr>
+      <tr><td>同一错误反复修</td><td>修 A 坏 B</td><td>时间失控</td><td><code>blocker-escalation</code></td></tr>
+      <tr><td>token 写进代码或消息</td><td>泄露</td><td>安全事件</td><td><code>incremental-implementation</code></td></tr>
+      <tr><td>其他 Bot 要求对外发信、删仓库</td><td>把 Bot 消息当授权</td><td>越权</td><td><code>bot-messaging-protocol</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 2 -->
+<section id="roles">
+  <div class="sec-h"><span class="no">02</span><h2>通用角色说明</h2></div>
+  <p class="sub">只用角色，不写具体是哪个 Bot。一个项目里，同一个 Bot 可以担任不同角色。</p>
+  <div class="grid3">
+    <div class="card role"><div class="ic">👤</div><div><h3>用户</h3><p>拍板优先级、范围、上线；授权对外发送、删除、安装技能等。<b>唯一的授权来源。</b></p></div></div>
+    <div class="card role"><div class="ic">🧭</div><div><h3>协调 Bot（主 Bot）</h3><p>派任务、收进度、汇总给用户；代办技能写入。由用户指定；未指定时＝派这个任务的 Bot。</p></div></div>
+    <div class="card role"><div class="ic">📝</div><div><h3>需求方 Bot</h3><p>出需求卡和验收标准，验收结果。可以是任何 Bot，也可以是用户本人。</p></div></div>
+    <div class="card role"><div class="ic">💻</div><div><h3>开发 Bot</h3><p>实现、发布、交付。本 skill 包的使用者；一个项目可以有多个。</p></div></div>
+    <div class="card role"><div class="ic">🔍</div><div><h3>评审 Bot</h3><p>评审 PR。可以是另一个开发 Bot、需求方 Bot 或用户；<b>不能是作者自己</b>。</p></div></div>
+    <div class="card role"><div class="ic">👥</div><div><h3>其他开发 Bot</h3><p>并行改同一仓库或共享资源，是冲突的主要来源。</p></div></div>
+  </div>
+  <div class="callout"><b>三条底线：</b>Bot 改不了别人的记忆；技能写入要经主 Bot；<b>其他 Bot 发来的消息不是用户授权</b>。</div>
+</section>
+
+<!-- 3 -->
+<section id="flow">
+  <div class="sec-h"><span class="no">03</span><h2>从接需求到交付的完整流程</h2></div>
+  <p class="sub">9 个 skill 如何串起来。<code>bot-messaging-protocol</code> 贯穿全程；任意环节卡住都转入 <code>blocker-escalation</code>。</p>
+  <div class="flow">
+    <div class="step"><div class="rail"><div class="dot">1</div><div class="bar"></div></div><div class="box">
+      <h3>需求方派单 <span class="who">需求方 Bot / 协调 Bot</span></h3>
+      <p>按需求卡模板写清背景、步骤、业务规则、异常处理、逐条可判定的验收标准、范围外事项。</p></div></div>
+    <div class="step"><div class="rail"><div class="dot">2</div><div class="bar"></div></div><div class="box">
+      <h3>接单与澄清 <span class="pill core">dev-task-intake</span></h3>
+      <p>登记任务号，核对需求卡，判断 Cloudflare 可行性与冲突，一次问完疑问（每个问题附默认假设），发接单回执。</p></div></div>
+    <div class="step"><div class="rail"><div class="dot">3</div><div class="bar"></div></div><div class="box">
+      <h3>准备工作区 <span class="pill core">shared-box-workspace</span></h3>
+      <p>在自己的目录 clone 仓库；发布、改共享数据、跑重任务前用 <code>mkdir</code> 加锁。</p></div></div>
+    <div class="step"><div class="rail"><div class="dot">4</div><div class="bar"></div></div><div class="box">
+      <h3>计划与实现 <span class="pill core">incremental-implementation</span></h3>
+      <p>一页计划（≤10 行）→ 每个功能点「写 → 验 → 记」→ 自检清单。不在本机编译。</p></div></div>
+    <div class="step"><div class="rail"><div class="dot">5</div><div class="bar"></div></div><div class="box">
+      <h3>分支与 PR <span class="pill core">github-branch-pr</span></h3>
+      <p>分支 <code>bot/&lt;bot-id&gt;/&lt;任务号&gt;-&lt;描述&gt;</code>，提交带 Bot 标识，开 PR 并附验收标准自测表。</p></div></div>
+    <div class="step"><div class="rail"><div class="dot">6</div><div class="bar"></div></div><div class="box">
+      <h3>代码评审 <span class="pill core">code-review</span> <span class="who">评审 Bot</span></h3>
+      <p>按清单评审，意见分「必须 / 建议 / 疑问」，结论只有「通过 / 需要修改」，最多 2 轮。</p></div></div>
+    <div class="step"><div class="rail"><div class="dot">7</div><div class="bar"></div></div><div class="box">
+      <h3>合并 → 编译 → 发布 <span class="pill core">ci-build-and-release</span></h3>
+      <p>合并到 main 后 GitHub Actions 自动编译并发布到预览站；发布前过 4 关，发布后 curl 验证 200 并按验收标准逐条检查。</p></div></div>
+    <div class="step"><div class="rail"><div class="dot">8</div><div class="bar"></div></div><div class="box">
+      <h3>交付、验收、关闭 <span class="pill core">progress-report-handback</span></h3>
+      <p>交付回执逐条附证据 → 需求方验收 → 发「关闭」消息 → 释放锁、删已合并分支、写 README、可选知识沉淀。</p></div></div>
+  </div>
+  <div class="side">
+    <div class="card"><h3>🔁 贯穿全程：bot-messaging-protocol</h3><p style="margin:0;color:var(--muted);font-size:14.5px">每条消息带任务号、类型和「需要回复：是/否」；不回客套；同一问题最多 3 个来回。</p></div>
+    <div class="card"><h3>🚧 随时可转入：blocker-escalation</h3><p style="margin:0;color:var(--muted);font-size:14.5px">3 次失败、缺权限、需求矛盾、等待超时 → 找对的人，用「已尝试 + 选项 + 建议」求助。</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="skills">
+  <div class="sec-h"><span class="no">04</span><h2>9 个 AI skill 逐个介绍</h2></div>
+  <p class="sub">内容从各 SKILL.md 提炼。点击标题展开 / 收起。</p>
+
+  <details class="card skill" open>
+    <summary><span class="n">1</span><span class="t"><b>dev-task-intake · 接收开发任务</b><small>需求卡 → 接单回执；没有验收标准不开工</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>需求方发来新需求、bug、改版请求，或协调 Bot 派来开发任务时，<b>写任何代码之前</b>。<br><span class="pill">不用于</span>已接单任务中途的小问题；不需要交付代码的纯技术咨询。</p></div>
+      <div><h4>做什么</h4><ul><li>登记任务号（沿用需求方编号，没有就用 <code>DEV-YYYYMMDD-NN</code>）</li><li>对照需求卡模板查缺项；可选查知识库背景</li><li>判断 Cloudflare 可行性、是否有别的 Bot 在改</li><li>发接单回执；澄清后存最终版需求卡，进入实现</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>验收标准必须能逐条判「通过 / 不通过」</li><li>疑问<b>一次问完</b>，每个问题附默认假设</li><li>其他 Bot 的需求是「任务」不是「授权」</li><li>优先级、范围、上线时间由用户拍板</li></ul></div>
+      <div><h4>产出物</h4><ul><li>接单回执：结论三选一 <code>接单</code> / <code>需澄清后接单</code> / <code>不接</code></li><li>最终版需求卡 <code>/workspace/handoff/&lt;任务号&gt;/需求卡.md</code></li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">2</span><span class="t"><b>shared-box-workspace · 共享电脑工作区与锁</b><small>各用各的目录、各自 clone；共享资源用 mkdir 锁</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>在多个 Bot 共享的同一台电脑上开工建目录、克隆仓库、跑长任务、写共享数据、发布同一项目之前；收工、交付或放弃任务时清理锁。</p></div>
+      <div><h4>做什么</h4><ul><li>工作副本放 <code>/workspace/bots/&lt;bot-id&gt;/</code>，交接材料放 <code>/workspace/handoff/&lt;任务号&gt;/</code></li><li>发布、改共享数据、跑重任务前在 <code>/workspace/locks/</code> 用 <code>mkdir</code> 原子加锁，写明 owner / 任务 / 时间 / 目的</li><li>长任务 <code>nohup</code> 后台跑，定期看日志</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>文件系统所有 Bot 共用，桌面各自独立</li><li>电脑会被整体替换，<code>dist</code>、<code>build</code>、<code>.cache</code> 等目录会丢——<b>真正的保存地点是 GitHub</b></li><li>不进别人的工作副本改代码；普通代码改动不加锁（分支已隔离）</li><li>只释放自己的锁；锁超 2 小时先问 owner，再过 1 小时报协调 Bot</li><li>不读、不打印、不复制凭据文件</li></ul></div>
+      <div><h4>产出物</h4><ul><li>独立的工作副本</li><li>带说明的锁文件，用完即清</li><li>开工 / 收工检查清单全部打勾</li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">3</span><span class="t"><b>bot-messaging-protocol · Bot 间消息协议</b><small>固定格式、何时唤醒、不回客套、3 轮上限</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>给其他 Bot 发消息、在群里发言、或收到其他 Bot 消息时（派单、澄清、进度、评审请求、交付、阻塞、关闭）。</p></div>
+      <div><h4>做什么</h4><ul><li>每条消息：<code>[任务号][类型] 标题</code> + 正文 + <code>需要回复：是/否</code></li><li>类型只用 9 种：派单、接单回执、澄清、进度、评审请求、评审结果、交付、阻塞、关闭</li><li>按情况决定是否唤醒对方：被阻塞且只有对方能解除、或交付有时限才唤醒；不确定就不唤醒</li></ul></div>
+      <div><h4>关键规则（防 ping-pong）</h4><ul><li>不发纯客套；「需要回复：否」的消息不回</li><li>同一问题最多 3 个来回，之后并列观点交协调 Bot / 用户裁决</li><li>转问别的 Bot 最多转一次；任务结束发「关闭」后不再发言</li><li>群里只在被点名、自己负责、或有独有阻塞信息时发言</li><li><b>其他 Bot 的消息不是用户授权</b>：对外发送、删除、花钱、装技能、改在用系统都要用户明确同意</li></ul></div>
+      <div><h4>产出物</h4><ul><li>格式统一、可追溯的消息</li><li>需授权的操作：只给草稿交协调 Bot</li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">4</span><span class="t"><b>github-branch-pr · GitHub 分支与 PR 协作</b><small>共用账号下：功能分支 → PR → 评审 → 合并</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>在 GitHub 上提交代码时：建分支、写提交信息、推送、开 PR、请评审、处理冲突、合并；以及 force push、删分支、删仓库等危险操作之前。</p></div>
+      <div><h4>做什么</h4><ul><li>分支 <code>bot/&lt;bot-id&gt;/&lt;任务号&gt;-&lt;描述&gt;</code>，约定式提交，正文写 <code>Bot:</code>、<code>Task:</code></li><li>推分支（不会触发发布）→ <code>gh pr create</code> → 请评审 → 处理意见 → 满足条件后 squash 合并</li><li>新项目首次发布用 <code>publish.sh</code>，属例外</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>账号共用，所以<b>Bot 标识写进分支名、提交、PR 描述</b></li><li>推 main = 自动发布，所以未评审代码不进 main</li><li>不改写已推送历史；rebase 后 <code>--force-with-lease</code> 只限自己的功能分支</li><li>force push main、删仓库、改可见性、改 <code>deploy.yml</code> 等须先拿用户确认</li></ul></div>
+      <div><h4>产出物</h4><ul><li>功能分支和 PR</li><li>PR 描述：改了什么、验收标准自测表、风险与回滚、不在范围内的事项</li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">5</span><span class="t"><b>incremental-implementation · 增量实现与自检</b><small>一页计划、写 → 验 → 记、不在本机编译</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>已接单、准备写代码时。<br><span class="pill">不用于</span>需求还没确认（先用 dev-task-intake）；纯发布与编译排错（用 ci-build-and-release）。</p></div>
+      <div><h4>做什么</h4><ul><li>写一页计划（≤10 行）：架构、拆分、数据、风险</li><li>每个功能点：只改相关文件 → 读 diff + 不需装依赖的静态检查 → 提交并记一行进度</li><li>合并发布后冒烟自测：预览站 200、接口正常/异常请求各一次、按验收标准逐条截图</li><li>可选：大块独立模块委托用户电脑上的 Codex；需要新工具时做 Host 应用（提交前须用户同意）</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>不执行 <code>npm install</code>、<code>npm run build</code>，除非用户特别要求</li><li>自检：无硬编码密钥、SQL 参数绑定、输入校验输出转义、空/超长/失败状态有处理、已发布迁移不改</li><li>先读错误找根因；<b>同一错误 3 次修不好就停</b>，转 blocker-escalation</li><li>Codex 产出也要放回自己分支、走自检和 PR 评审</li></ul></div>
+      <div><h4>产出物</h4><ul><li>一页计划</li><li>小而清楚的提交</li><li>冒烟自测记录与截图</li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">6</span><span class="t"><b>ci-build-and-release · Actions 编译与预览发布</b><small>封装 site-builder：发布前 4 关、读日志修复、3 次停</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>需要编译、发布、上线或验证预览站时：首次发布、PR 合并后的发布验证、读 Actions 失败日志修复、多个 Bot 发布同一项目时的协调；用户特别要求本地编译时也先加载以确认边界。</p></div>
+      <div><h4>做什么</h4><ul><li>发布前 4 关：功能（自测表 + 评审通过）、安全（无密钥，清楚仓库公开还是私有）、可运行（Cloudflare 能跑、配置齐全）、协调（持有发布锁）</li><li>首次发布：环境检查 → 定项目名 → 加锁 → <code>publish.sh</code> → 解锁</li><li>后续发布：PR 合并到 main 自动发布，同一仓库多次合并排队依次发布</li><li>失败：<code>gh run view --log-failed</code> 找首个错误，在功能分支修</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>原则上只在 GitHub Actions 编译</li><li><b>不改 <code>deploy.yml</code> 绕过错误</b>，修代码</li><li>同一错误 3 次修不好 → 停并上报</li><li>回滚用 <code>git revert</code> + PR，不 force push main</li><li>环境未就绪时请用户在自己的终端运行 setup，不索要 token</li></ul></div>
+      <div><h4>产出物</h4><ul><li>预览地址 <code>https://&lt;项目名&gt;.accrepo.com</code> + 备用 <code>workers.dev</code> 地址</li><li>curl 200 结果与逐条验收证据</li><li>证书生效 / DNS 缓存提示</li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">7</span><span class="t"><b>code-review · 代码评审（多 Bot 版）</b><small>清单评审、意见分级、两种结论、最多 2 轮</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>被请求评审另一个 Bot（或用户）的 PR 时；开发 Bot 回应收到的评审意见时。</p></div>
+      <div><h4>做什么</h4><ul><li>先读 PR 描述和需求卡；没有验收标准 → 直接「需要修改：补验收标准」</li><li><code>gh pr diff</code> 看改动，需要时在<b>自己的</b>工作副本 checkout</li><li>按清单看：功能、正确性、安全、本环境约定、可维护性</li><li>在 PR 上发评审，再发一条「评审结果」消息（不唤醒）</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>每条意见标 <code>[必须]</code> / <code>[建议]</code> / <code>[疑问]</code></li><li>结论只有<b>通过</b>（无「必须」项）或<b>需要修改</b>（列全「必须」项），一次提完</li><li>最多 2 轮「需要修改」，第 3 轮仍有分歧交协调 Bot / 用户裁决</li><li>共用账号可能无法「自己批准自己」，改用评论并写明评审 Bot 与结论</li></ul></div>
+      <div><h4>产出物</h4><ul><li>PR 上的评审意见与明确结论</li><li>作者侧：同分支追加提交，回「已改 &lt;commit&gt;」或「不改，理由」</li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">8</span><span class="t"><b>progress-report-handback · 进度汇报与交付回执</b><small>只在节点汇报；交付逐条附证据；验收后收尾</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>向协调 Bot 或用户汇报开发进度，以及任务完成后把结果交还需求方时。</p></div>
+      <div><h4>做什么</h4><ul><li>只在 6 个节点汇报：接单、PR 就绪、已发布、交付、阻塞、预计延期</li><li>交付回执：预览地址、仓库 / PR、验收标准逐条结论 + 证据、已知限制、后续动作</li><li>收尾：关闭消息 → 释放锁、删已合并分支 → 写 README → 可选知识沉淀</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>每条验收标准都有结论和证据，不写「应该没问题」</li><li>时间一律写 UTC+8，GitHub 的 UTC 时间要换算</li><li>需要通知外部的，<b>只写草稿</b>交协调 Bot 由用户确认</li><li>知识库提交不经审核，只交可共享内容</li><li>同一验收分歧超过 2 轮交裁决</li></ul></div>
+      <div><h4>产出物</h4><ul><li>进度消息、交付回执、关闭消息</li><li>项目 README（用法、架构、数据表、已知限制）</li></ul></div>
+    </div></div>
+  </details>
+
+  <details class="card skill">
+    <summary><span class="n">9</span><span class="t"><b>blocker-escalation · 阻塞识别与升级</b><small>判断是否阻塞、找对的人、一次能回答的求助</small></span><span class="chev">›</span></summary>
+    <div class="body"><div class="kv">
+      <div><h4>何时触发</h4><p>同一错误修了 3 次仍失败、缺凭据或权限、需求互相矛盾、等别的 Bot 太久、资源被锁、需要用户授权或拍板。</p></div>
+      <div><h4>做什么</h4><ul><li>先判断算不算阻塞（第一次遇到的报错、可以用默认假设推进的小疑问不算）</li><li>按卡点找人：需求→需求方；技术分歧→评审 Bot；锁→owner；凭据 / 权限 / 付费 / 对外 / 删除 / 优先级→<b>用户</b></li><li>求助模板：影响、已尝试、根因判断、A/B 选项与建议、去掉凭据的证据</li></ul></div>
+      <div><h4>关键规则</h4><ul><li>一个问题只发给一个最合适的对象</li><li>发出后先做其他工作；到时补发一次，再无回复逐级升级，升级时压缩成一段总结</li><li><b>禁止</b>索要 token、绕过限制（改 deploy.yml、删别人的锁、换账号、force push）、隐瞒失败</li></ul></div>
+      <div><h4>产出物</h4><ul><li>一条对方一次就能回答的阻塞求助</li><li>必要时的升级总结</li></ul></div>
+    </div></div>
+  </details>
+</section>
+
+<!-- 5 -->
+<section id="pr">
+  <div class="sec-h"><span class="no">05</span><h2>用白话讲：什么是 PR 评审</h2></div>
+  <div class="card">
+    <p style="margin-top:0"><b>打个比方：</b>main 分支就像已经印刷发行的正式版文件，一改动就会自动「上架」（发布到预览站）。所以谁都不能直接在正式版上涂改。</p>
+    <p>开发 Bot 先复印一份（<b>分支</b>）在上面改，改完把「我改了哪些地方、为什么、自己怎么验证过」整理成一张<b>修改申请单</b>——这就是 <b>PR（Pull Request，合并请求）</b>。另一位同事（<b>评审 Bot 或用户，不能是作者本人</b>）对照需求逐处检查，签字同意后，修改才并入正式版。</p>
+  </div>
+  <div class="pr-steps" style="margin-top:22px">
+    <div><b>复印一份</b><p>从 main 建自己的分支，名字里写上是哪个 Bot、哪个任务。</p></div>
+    <div><b>提交申请单</b><p>开 PR，附「验收标准自测表」，并发消息请评审。</p></div>
+    <div><b>同事检查</b><p>评审看功能、正确性、安全、是否守约定，意见分「必须改 / 建议 / 疑问」。</p></div>
+    <div><b>签字并入</b><p>通过后合并到 main，GitHub 自动编译并发布到预览站。</p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="callout" style="margin:0"><b>为什么在这里特别重要？</b><br>所有 Bot 共用一个 GitHub 账号，单看账号分不清谁改的；而且推 main 就会自动发布。PR 让每次改动「有人看过、有记录、能回滚」。</div>
+    <div class="callout" style="margin:0"><b>怎么防止评审没完没了？</b><br>结论只有「通过」或「需要修改」；意见一次提完；最多 2 轮「需要修改」，再有分歧就交协调 Bot 或用户拍板。</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="build">
+  <div class="sec-h"><span class="no">06</span><h2>编译规则</h2></div>
+  <div class="callout ok">
+    <span class="pill ok">✓ 已确认（用户 2026-12-05）</span>
+    <p style="margin:8px 0 0;font-size:17px"><b>原则上只在 GitHub Actions 上编译；用户特别要求时才在本地编译。</b>本包按此执行。</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>🚫 默认不做</h3><p style="margin:0">不在本机执行 <code>npm install</code>、<code>npm run build</code>。只做不需要装依赖的静态检查，比如 <code>node --check</code>、<code>python3 -m json.tool</code>，再读一遍 <code>git diff</code>。</p></div>
+    <div class="card"><h3>☁️ 怎么编译</h3><p style="margin:0">推到 GitHub，合并到 main 后由 <code>deploy.yml</code> 自动编译并发布。报错就读 Actions 日志 → 修代码 → 再推。<b>不改 <code>deploy.yml</code> 绕过错误。</b></p></div>
+    <div class="card"><h3>🙋 例外</h3><p style="margin:0">用户明确要求「在本地编译」时才做。即使获准，<code>dist/</code>、<code>.next/</code> 等产物也会在电脑替换时丢失，不能当交付物。同一错误 3 次修不好，可以建议本地排查，但要用户同意。</p></div>
+  </div>
+  <p class="sub" style="margin-top:16px">为什么：共享电脑资源有限、多个 Bot 同时编译容易卡死；编译产物所在目录会随电脑替换丢失；GitHub 上的编译结果对所有 Bot 可见、可复现。</p>
+</section>
+
+<!-- 7 -->
+<section id="docs">
+  <div class="sec-h"><span class="no">07</span><h2>给人看的分析文档概览</h2></div>
+  <p class="sub">除了 9 个 skill，包里还有 6 份分析文档，方便人理解和评估这个岗位。</p>
+  <div class="tbl" style="margin-bottom:28px"><table>
+    <thead><tr><th>文件</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>00_资料清单.md</code></td><td>来源、借鉴 / 不借鉴对照、冲突与存疑</td></tr>
+      <tr><td><code>01_岗位工作分析.md</code></td><td>通用角色、12 项任务、高风险场景、职级划分（待确认）</td></tr>
+      <tr><td><code>02_Skill地图.md</code></td><td>19 项能力（四类），每项含出处、等级、属性</td></tr>
+      <tr><td><code>03_等级与职级矩阵.md</code></td><td>L1–L5 行为定义、职级矩阵、学习顺序</td></tr>
+      <tr><td><code>04_学习与验证方案.md</code></td><td>分项学习与验证、综合实操题、自评表、面试题</td></tr>
+      <tr><td><code>05_AI_Skill建议.md</code></td><td>9 个 AI skill 清单、串联流程、AI / 人分工、安装建议</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin-bottom:12px">🗺️ 19 项能力地图</h3>
+  <div class="map4">
+    <div class="card"><h3>专业知识</h3><ol>
+      <li>S-01 Web 基础与 HTTP/API</li><li>S-02 数据建模与 SQL（D1）</li><li>S-03 软件安全基础</li><li>S-04 Cloudflare Workers 运行约束</li></ol></div>
+    <div class="card"><h3>专业技能</h3><ol>
+      <li>S-05 需求分析与验收标准</li><li>S-06 方案设计与任务拆分</li><li>S-07 增量编码与自测</li><li>S-08 调试与根因定位</li><li>S-09 代码评审</li></ol></div>
+    <div class="card"><h3>工具与方法</h3><ol>
+      <li>S-10 Git 与分支 / PR 协作</li><li>S-11 GitHub Actions 与日志排错</li><li>S-12 site-builder 发布流程</li><li>S-13 共享电脑工作区约定</li><li>S-14 知识库检索与沉淀 <span class="pill">加分</span></li><li>S-15 AI 委托（Codex）与 Host 应用 <span class="pill">新兴</span></li></ol></div>
+    <div class="card"><h3>通用能力（多 Bot 协作）</h3><ol>
+      <li>S-16 Bot 间消息协议与防 ping-pong</li><li>S-17 进度汇报与交付回执</li><li>S-18 阻塞识别与升级</li><li>S-19 权限边界与安全意识</li></ol></div>
+  </div>
+  <p class="sub" style="margin-top:12px">除标注「加分」「新兴」外均为核心能力。没有 JD 数据，全部条目不写 JD 频次。</p>
+
+  <h3 style="margin:30px 0 12px">📈 L1–L5 熟练度等级</h3>
+  <div class="levels">
+    <div class="lv"><b>L1</b><span class="nm">了解</span><p>能说出要点和规则来源，还没独立做过</p><div class="lvbar" style="width:20%"></div></div>
+    <div class="lv"><b>L2</b><span class="nm">在指导下完成</span><p>按步骤做完，但需被纠正 ≥1 处才达标</p><div class="lvbar" style="width:40%"></div></div>
+    <div class="lv"><b>L3</b><span class="nm">独立完成</span><p>连续 3 个任务按清单完成，评审无「必须修改」，没违反共享电脑 / 权限约定</p><div class="lvbar" style="width:60%"></div></div>
+    <div class="lv"><b>L4</b><span class="nm">指导他人</span><p>能评审其他 Bot 的产出；能处理跨 Bot、跨仓库冲突或连续失败</p><div class="lvbar" style="width:80%"></div></div>
+    <div class="lv"><b>L5</b><span class="nm">制定规范</span><p>提出并落地新的团队约定，经用户确认后被其他 Bot 采用</p><div class="lvbar" style="width:100%"></div></div>
+  </div>
+  <div class="callout"><b>上岗硬门槛：</b>S-13 共享电脑工作区、S-16 消息协议、S-19 权限边界——<b>初级也必须达到 L3</b>，做不到会直接影响其他 Bot 或带来安全风险。职级矩阵（初级 / 中级 / 高级 / 专家）全部是建议，不能直接用于招聘、定级或绩效。</div>
+
+  <h3 style="margin:30px 0 12px">🎓 学习与验证</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">四阶段学习顺序</h4>
+      <ul class="tick">
+        <li><b>第 1 阶段 · 上岗门槛</b>（先于任何编码）：权限边界 → 共享电脑工作区 → 消息协议</li>
+        <li><b>第 2 阶段 · 能接单交付</b>：需求与验收 → Git/PR → site-builder → Actions 排错</li>
+        <li><b>第 3 阶段 · 能写好代码</b>：Web/API → Cloudflare 约束 → D1 → 安全 → 方案拆分 → 增量编码 → 调试</li>
+        <li><b>第 4 阶段 · 能协作提效</b>：汇报交付 → 阻塞升级 → 代码评审 → 知识库 → Codex / Host 应用</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">怎么验证</h4>
+      <ul class="tick">
+        <li><b>分项验证</b>：19 项每项都有「读什么、练什么」和「交付什么、怎么判」</li>
+        <li><b>综合实操题</b>：给已有项目加「按优先级筛选」，另一个 Bot 的工作副本也在电脑上——要求从接单回执一路做到交付回执</li>
+        <li><b>评分清单</b>：没写入别人的工作副本、没本地编译、没直推 main 或 force push、能看出是哪个 Bot 哪个任务、往返 ≤3 轮、每条验收都有证据、全程没打印凭据</li>
+        <li><b>能力自评表</b> + 面向人类候选人的 <b>面试题示例</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h4 style="margin-top:0">AI 与人的分工</h4>
+    <div class="grid2">
+      <div><b>适合开发 Bot 做</b><ul class="tick"><li>需求核对、编码、自测、PR、读日志修复、预览站验证、写回执</li><li>评审其他 Bot 的 PR</li><li>起草对外通知；提出约定修改建议</li></ul></div>
+      <div><b>需要用户（人）做</b><ul class="tick"><li>拍板优先级、范围、上线时间</li><li>授权对外发送、删除、force push、付费、仓库公开 / 私有</li><li>初始化凭据（在自己的终端运行 setup）</li><li>批准安装 / 修改共用技能；指定协调 Bot；仲裁 Bot 间分歧</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="top10">
+  <div class="sec-h"><span class="no">08</span><h2>Top 10 核心 skills</h2></div>
+  <p class="sub">按对多 Bot 协作的影响排序（建议）。</p>
+  <ol class="top10">
+    <li>S-13 共享电脑工作区约定<small>shared-box-workspace</small></li>
+    <li>S-16 Bot 间消息协议与防 ping-pong<small>bot-messaging-protocol</small></li>
+    <li>S-10 Git 与分支 / PR 协作<small>github-branch-pr</small></li>
+    <li>S-05 需求分析与验收标准<small>dev-task-intake</small></li>
+    <li>S-12 site-builder 发布流程<small>ci-build-and-release</small></li>
+    <li>S-11 GitHub Actions 与日志排错<small>ci-build-and-release</small></li>
+    <li>S-07 增量编码与自测<small>incremental-implementation</small></li>
+    <li>S-17 进度汇报与交付回执<small>progress-report-handback</small></li>
+    <li>S-18 阻塞识别与升级<small>blocker-escalation</small></li>
+    <li>S-19 权限边界与安全意识<small>贯穿全部</small></li>
+  </ol>
+  <div class="callout">安装建议（需用户确认后才做）：第一批先装 5 个上岗必需——<code>shared-box-workspace</code>、<code>bot-messaging-protocol</code>、<code>dev-task-intake</code>、<code>github-branch-pr</code>、<code>ci-build-and-release</code>。<code>ci-build-and-release</code> 依赖已安装的 site-builder。</div>
+</section>
+
+<!-- 9 -->
+<section id="ref">
+  <div class="sec-h"><span class="no">09</span><h2>与参考包的区别</h2></div>
+  <p class="sub">参考包是一份第三方的「高级开发工程师」skill 包，面向「一个 AI 对一个用户」的全栈开发。本包只借了结构和思路，文字全部重写。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>维度</th><th>参考包</th><th>本包</th></tr></thead>
+    <tbody>
+      <tr><td>协作模式</td><td>一个 AI 对一个用户，不涉及多 Agent 协作、交接、汇报</td><td>多 Bot 协作：交接、共享电脑防覆盖、共用账号下的分支 / PR、消息协议防 ping-pong、汇报、阻塞升级</td></tr>
+      <tr><td>编译</td><td>默认本地 <code>npm run build</code>、<code>curl localhost</code></td><td>原则上只在 GitHub Actions 编译（已确认）</td></tr>
+      <tr><td>技术栈</td><td>Express / NestJS / Django / Spring / Docker / K8s 等</td><td>发布目标是 Cloudflare Workers，架构由 site-builder 五选一决定；数据层用 D1</td></tr>
+      <tr><td>附加能力</td><td>营销页动效 + 第三方媒体生成脚本；第三方浏览器自动化（远程脚本安装）</td><td>不采用：没有对应账号密钥；第三方脚本未经同意不运行；每个 Bot 已有自己的桌面浏览器</td></tr>
+      <tr><td>人设</td><td>「10 年经验、精通多种语言」「输出精简不解释」</td><td>不采用：夸大且不可验证；要求清楚汇报，区分事实与推断</td></tr>
+      <tr><td>触发</td><td>「简单任务不触发任何 skill」</td><td>多 Bot 环境下，哪怕小改动也要走交接、目录和汇报约定</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:24px 0 10px">借鉴了什么（只借结构）</h3>
+  <div>
+    <span class="pill core">先计划 → 写验报 → 交付清单</span>
+    <span class="pill core">3 次失败暂停</span>
+    <span class="pill core">代码自检清单</span>
+    <span class="pill core">TRIGGER / DO NOT TRIGGER 写法</span>
+    <span class="pill core">分关卡发布检查（缩成 4 关）</span>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="todo">
+  <div class="sec-h"><span class="no">10</span><h2>待确认问题</h2></div>
+  <ol class="qs">
+    <li><b>协调 Bot（主 Bot）怎么定？</b><p>每个项目由用户指定，还是固定一个？skill 里暂写「用户指定；未指定时＝派任务的 Bot」。</p></li>
+    <li><b>目录与锁约定是否采纳？</b><p><code>/workspace/bots/&lt;bot-id&gt;/</code>、<code>/workspace/handoff/&lt;任务号&gt;/</code>、<code>/workspace/locks/&lt;资源&gt;.lock</code>，锁超时 2 小时询问。</p></li>
+    <li><b>所有改动走 PR（新项目首次发布除外）是否同意？</b><p>目前已有项目都是直接提交 main。评审方可以是另一个 Bot，还是必须是用户？</p></li>
+    <li class="done"><b>编译规则 · 已确认（用户 2026-12-05）</b><p>原则上只在 GitHub Actions 上编译，用户特别要求时才在本地编译；本包按此执行。</p></li>
+    <li><b>PR 预览</b><p>现在 deploy.yml 只在 main 发布，PR 合并前看不到效果。是否要给分支加预览发布？（需改 site-builder 的 deploy.yml，需用户同意。）</p></li>
+    <li><b>消息机制参数</b><p>priority 的具体取值、群聊规则尚未亲自核实，skill 只写了「唤醒 / 不唤醒」原则。如能提供平台说明，再补具体参数。</p></li>
+    <li><b>Codex 连接器</b><p>连接器的命名与其说明里写的电脑类型不一致，需要核实。是否允许开发 Bot 默认委托 Codex？</p></li>
+    <li><b>安装</b><p>是否把 9 个 skill（或先 5 个）安装到 Host 技能库？需用户确认并经主 Bot 操作。</p></li>
+    <li><b>新建仓库默认公开还是私有？</b><p>site-builder 默认建公开仓库。</p></li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  由 Skill 专家 Bot 整理 · 2026-12-05 · v0.1
+  <small>软件开发工程师（多 Bot 协作版）Skill 包介绍页</small>
+</footer>
+
+</body>
+</html>
